@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HomeDecor | Premium Furniture</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="announcement">
+        ✨ Welcome to HomeDecor — Free delivery on orders above ₹10,000
+    </div>
+
+    <header class="header">
+        <nav class="navbar">
+            <a href="#home" class="logo">home<span>decor.</span></a>
+
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#categories">Categories</a></li>
+                <li><a href="#products">Shop</a></li>
+                <li><a href="#about">Our Story</a></li>
+            </ul>
+
+            <div class="nav-actions">
+                <button class="icon-button" onclick="focusSearch()" aria-label="Search">⌕</button>
+                <button class="cart-button" onclick="openCart()">
+                    🛒 <span>Cart</span> <b id="cart-count">0</b>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Hero -->
+        <section class="hero" id="home">
+            <div class="hero-content">
+                <span class="eyebrow">DESIGNED FOR BETTER LIVING</span>
+                <h1>Make Room<br>For <em>Beautiful</em> Living.</h1>
+                <p>
+                    Discover timeless furniture that brings comfort,
+                    character and elegance into your home.
+                </p>
+                <a href="#products" class="primary-button">Explore Collection →</a>
+                <div class="hero-note">Thoughtfully crafted. Beautifully lived.</div>
+            </div>
+
+            <div class="hero-badge">
+                <strong>NEW</strong>
+                <span>Living<br>Collection</span>
+            </div>
+        </section>
+
+        <!-- Benefits -->
+        <section class="benefits">
+            <div>✦ Premium Quality <span>Crafted to last</span></div>
+            <div>♧ Free Delivery <span>On selected orders</span></div>
+            <div>↻ Easy Returns <span>7-day return policy</span></div>
+            <div>♡ Made With Care <span>For your happy home</span></div>
+        </section>
+
+        <!-- Categories -->
+        <section class="section" id="categories">
+            <div class="section-heading">
+                <div>
+                    <span class="eyebrow">FIND YOUR STYLE</span>
+                    <h2>Shop by Category</h2>
+                </div>
+                <p>Everything your home needs, all in one place.</p>
+            </div>
+
+            <div class="category-grid">
+                <div class="category-card" onclick="filterCategory('Sofa')">
+                    <img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=700" alt="Sofas">
+                    <div><h3>Sofas</h3><span>Explore →</span></div>
+                </div>
+
+                <div class="category-card" onclick="filterCategory('Bed')">
+                    <img src="https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?w=700" alt="Beds">
+                    <div><h3>Beds</h3><span>Explore →</span></div>
+                </div>
+
+                <div class="category-card" onclick="filterCategory('Chair')">
+                    <img src="https://images.unsplash.com/photo-1503602642458-232111445657?w=700" alt="Chairs">
+                    <div><h3>Chairs</h3><span>Explore →</span></div>
+                </div>
+
+                <div class="category-card" onclick="filterCategory('Table')">
+                    <img src="https://images.unsplash.com/photo-1499933374294-4584851497cc?w=700" alt="Tables">
+                    <div><h3>Tables</h3><span>Explore →</span></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Products -->
+        <section class="section product-section" id="products">
+            <div class="section-heading">
+                <div>
+                    <span class="eyebrow">OUR COLLECTION</span>
+                    <h2>Furniture You'll Love</h2>
+                </div>
+                <p>Handpicked pieces to make every corner special.</p>
+            </div>
+
+            <div class="shop-controls">
+                <input type="search" id="search"
+                    placeholder="Search furniture..."
+                    oninput="filterProducts()">
+
+                <select id="category-filter" onchange="filterProducts()">
+                    <option value="All">All Categories</option>
+                    <option value="Sofa">Sofas</option>
+                    <option value="Bed">Beds</option>
+                    <option value="Chair">Chairs</option>
+                    <option value="Table">Tables</option>
+                    <option value="Storage">Storage</option>
+                </select>
+
+                <select id="sort-filter" onchange="filterProducts()">
+                    <option value="default">Sort: Featured</option>
+                    <option value="low">Price: Low to High</option>
+                    <option value="high">Price: High to Low</option>
+                </select>
+            </div>
+
+            <div class="products-grid" id="products-list"></div>
+        </section>
+
+        <!-- Promo banner -->
+        <section class="promo-section">
+            <div>
+                <span class="eyebrow">A HOME THAT FEELS LIKE YOU</span>
+                <h2>Comfort is not a luxury.<br>It's a way of living.</h2>
+                <a href="#products" class="light-button">Shop the collection →</a>
+            </div>
+        </section>
+
+        <!-- About -->
+        <section class="about-section" id="about">
+            <span class="eyebrow">THE HOMEDECOR DIFFERENCE</span>
+            <h2>Designed with love.<br>Made for your home.</h2>
+            <p>
+                We bring together beautiful design, everyday comfort
+                and thoughtful craftsmanship to help you create spaces
+                you love coming home to.
+            </p>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div>
+            <a href="#home" class="logo footer-logo">home<span>decor.</span></a>
+            <p>Beautiful furniture. Better living.</p>
+        </div>
+        <div>
+            <p>© 2026 HomeDecor. All rights reserved.</p>
+            <p>Designed for beautiful homes.</p>
+        </div>
+    </footer>
+
+    <!-- Cart overlay and drawer -->
+    <div class="overlay" id="cart-overlay" onclick="closeCart()"></div>
+
+    <aside class="cart-drawer" id="cart-drawer">
+        <div class="drawer-header">
+            <h2>Your Cart <span id="drawer-count">(0)</span></h2>
+            <button class="close-button" onclick="closeCart()">✕</button>
+        </div>
+
+        <div class="cart-items" id="cart-items"></div>
+
+        <div class="cart-summary">
+            <div class="summary-line">
+                <span>Subtotal</span>
+                <strong>₹<span id="cart-subtotal">0</span></strong>
+            </div>
+            <div class="summary-line">
+                <span>Delivery</span>
+                <strong id="delivery-charge">FREE</strong>
+            </div>
+            <div class="summary-line total-line">
+                <span>Total</span>
+                <strong>₹<span id="cart-total">0</span></strong>
+            </div>
+            <button class="primary-button full-button" onclick="openCheckout()">
+                Continue to Checkout →
+            </button>
+            <p class="secure-note">🔒 Secure demo checkout</p>
+        </div>
+    </aside>
+
+    <!-- Checkout modal -->
+    <div class="modal-overlay" id="checkout-modal">
+        <div class="checkout-modal">
+            <div class="drawer-header">
+                <div>
+                    <span class="eyebrow">ALMOST YOURS</span>
+                    <h2>Complete Your Order</h2>
+                </div>
+                <button class="close-button" onclick="closeCheckout()">✕</button>
+            </div>
+
+            <form id="checkout-form">
+                <label for="customer-name">Full Name</label>
+                <input id="customer-name" type="text"
+                    placeholder="Enter your name" required>
+
+                <label for="customer-phone">Mobile Number</label>
+                <input id="customer-phone" type="tel"
+                    placeholder="10-digit mobile number"
+                    pattern="[0-9]{10}" maxlength="10" required>
+
+                <label for="customer-address">Delivery Address</label>
+                <textarea id="customer-address"
+                    placeholder="Enter your complete address"
+                    required></textarea>
+
+                <h3 class="payment-heading">Choose Payment Method</h3>
+
+                <label class="payment-option">
+                    <input type="radio" name="payment" value="UPI" checked>
+                    <span>📱 UPI</span>
+                    <small>Google Pay / PhonePe / Paytm</small>
+                </label>
+
+                <label class="payment-option">
+                    <input type="radio" name="payment" value="Card">
+                    <span>💳 Credit / Debit Card</span>
+                    <small>Visa / Mastercard / RuPay</small>
+                </label>
+
+                <label class="payment-option">
+                    <input type="radio" name="payment" value="COD">
+                    <span>💵 Cash on Delivery</span>
+                    <small>Pay when your order arrives</small>
+                </label>
+
+                <div class="checkout-total">
+                    Order Total: ₹<span id="checkout-total">0</span>
+                </div>
+
+                <button type="submit" class="primary-button full-button">
+                    Place Demo Order →
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Order confirmation -->
+    <div class="modal-overlay" id="success-modal">
+        <div class="success-box">
+            <div class="success-icon">✓</div>
+            <h2>Order Placed!</h2>
+            <p id="success-message">Thank you for shopping with HomeDecor.</p>
+            <button class="primary-button" onclick="finishOrder()">Continue Shopping</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
